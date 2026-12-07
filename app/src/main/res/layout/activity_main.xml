@@ -6,12 +6,20 @@
     android:gravity="center"
     xmlns:android="http://schemas.android.com/apk/res/android">
 
+
     <TextView
+        android:id="@+id/mainTV"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="HELLO!"
-        android:textSize="40dp"
-        android:id="@+id/mainTV" />
+        android:textSize="40dp" />
+
+    <Button
+        android:id="@+id/submitBTN"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Click me"
+        android:textSize="30dp" />
 
 
 </LinearLayout>

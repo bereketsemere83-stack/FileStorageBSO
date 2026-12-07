@@ -4,6 +4,8 @@ package org.baltimorecityschools.filestoragebso;
 import android.content.Context;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.Button;
+import android.widget.TextView;
 
 
 import androidx.activity.EdgeToEdge;
@@ -13,13 +15,22 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 
 public class MainActivity extends AppCompatActivity {
+
+
+    ArrayList<HashMap<String,String>>
 
 
     @Override
@@ -27,14 +38,31 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        contactList = new ArrayList<HashMap<String,String>>();
+
+       // decaler and infilate TV and Button
+
+        TextView mainTV;
+        Button submitBTN;
+
+
+       submitBTN = (Button) findViewById(R.id.submitBTN);
+       mainTV = (TextView) findViewById(R.id.mainTV);
+
 
         try {
             createFile();
             readFile();
-            readAsset("asset1.json");
-        }catch (IOException e){
+            String assetContent = readAsset("asset1.json");
+            processJSON(assetContent);
+        }catch (IOException | JSONException e){
             Log.d("EEEEE", "IOEXception caguht: " + e.toString());
         }
+
+        // every time the button is clicked, generate a random number from all the
+        int variableNum = (int) Math.random() * arl.size
+
+        // allowable indices and display that contact's info on screen
 
 
     }
@@ -115,4 +143,50 @@ public class MainActivity extends AppCompatActivity {
             // result the result
             return result;
     }
+
+    protected void processJSON(String jsonString) throws JSONException {
+        // get the top level object of our string
+        JSONObject root = new JSONObject(jsonString);
+
+        // get the array item named contacts
+        JSONArray contacts = root.getJSONArray("contacts");
+
+        // loop through all of the contacts
+        for (int i=0; i<contacts.length();  i++) {
+
+            // objects in JSON are annotated with curly braces {}
+            // so we retrieve the i-indenxed contact as an object
+
+            JSONObject contact = contacts.getJSONObject(i);
+
+            // we can get a JSONOnject's properties/values using their keys
+            String name =  contact.getString("name");
+
+            // get the phone number, first as a JSONOBject, then split into two strings
+            JSONObject contactPhones = contact.getJSONObject("phone");
+            String personalphone = contactPhones.getString("personal");
+            String workphone = contactPhones.getString("work");
+
+
+            // create a temp key-value hash map for a single contact
+
+            HashMap<String, String> newContact = new HashMap<>();
+
+
+        newContact.put("name", name);
+        newContact.put("home", personalphone);
+        newContact.put("work", workphone);
+        contactList.add(newContact);
+
+
+
+
+
+
+        }
+
+
+    };
+
+
 }
