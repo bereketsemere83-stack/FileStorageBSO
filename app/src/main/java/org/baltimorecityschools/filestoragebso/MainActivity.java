@@ -30,7 +30,7 @@ import java.util.HashMap;
 public class MainActivity extends AppCompatActivity {
 
 
-    ArrayList<HashMap<String,String>>
+    ArrayList<HashMap<String,String>> contactList;
 
 
     @Override
@@ -60,6 +60,8 @@ public class MainActivity extends AppCompatActivity {
         }
 
         // every time the button is clicked, generate a random number from all the
+
+
         int variableNum = (int) Math.random() * arl.size
 
         // allowable indices and display that contact's info on screen
