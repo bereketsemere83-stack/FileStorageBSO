@@ -6,6 +6,8 @@ import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
 import android.widget.TextView;
+import android.view.View;
+import android.widget.Toast;
 
 
 import androidx.activity.EdgeToEdge;
@@ -31,6 +33,8 @@ public class MainActivity extends AppCompatActivity {
 
 
     ArrayList<HashMap<String,String>> contactList;
+    TextView mainTV;
+    Button submitBTN;
 
 
     @Override
@@ -41,12 +45,7 @@ public class MainActivity extends AppCompatActivity {
         contactList = new ArrayList<HashMap<String,String>>();
 
        // decaler and infilate TV and Button
-
-        TextView mainTV;
-        Button submitBTN;
-
-
-       submitBTN = (Button) findViewById(R.id.submitBTN);
+        submitBTN = (Button) findViewById(R.id.submitBTN);
        mainTV = (TextView) findViewById(R.id.mainTV);
 
 
@@ -59,17 +58,29 @@ public class MainActivity extends AppCompatActivity {
             Log.d("EEEEE", "IOEXception caguht: " + e.toString());
         }
 
-        // every time the button is clicked, generate a random number from all the
 
 
-        int variableNum = (int) Math.random() * arl.size
 
-        // allowable indices and display that contact's info on screen
+        submitBTN.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+
+                int randNum = (int) (Math.random() * contactList.size());
+
+
+                HashMap<String, String> contact = contactList.get(randNum);
+
+
+                Log.d("random contacts", contact.toString());
+                mainTV.setText(contact.toString());
+            }
+        });
+
+
 
 
     }
-
-
 
 
     protected void createFile() throws IOException {
@@ -165,7 +176,7 @@ public class MainActivity extends AppCompatActivity {
             String name =  contact.getString("name");
 
             // get the phone number, first as a JSONOBject, then split into two strings
-            JSONObject contactPhones = contact.getJSONObject("phone");
+            JSONObject contactPhones = contact.getJSONObject("phones");
             String personalphone = contactPhones.getString("personal");
             String workphone = contactPhones.getString("work");
 
@@ -182,10 +193,8 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-
-
-
         }
+        Log.d("size", "" + contactList.size());
 
 
     };
