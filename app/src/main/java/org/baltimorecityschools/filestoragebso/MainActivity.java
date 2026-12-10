@@ -64,14 +64,8 @@ public class MainActivity extends AppCompatActivity {
         submitBTN.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-
                 int randNum = (int) (Math.random() * contactList.size());
-
-
                 HashMap<String, String> contact = contactList.get(randNum);
-
-
                 Log.d("random contacts", contact.toString());
                 mainTV.setText(contact.toString());
             }
