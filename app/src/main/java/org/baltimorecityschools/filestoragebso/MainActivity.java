@@ -44,7 +44,7 @@ public class MainActivity extends AppCompatActivity {
 
         contactList = new ArrayList<HashMap<String,String>>();
 
-       // decaler and infilate TV and Button
+       // decalare and infilate TV and Button
         submitBTN = (Button) findViewById(R.id.submitBTN);
        mainTV = (TextView) findViewById(R.id.mainTV);
 
